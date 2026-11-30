@@ -1,229 +1,79 @@
-import { ThemePicker } from "./components/ThemePicker";
-import { DoomsdayCast } from "./components/DoomsdayCast";
-import { useTheme } from "./hooks/useTheme";
-import { ChristmasDecor } from "./components/ChristmasDecor";
-import { SocialIcon } from "./components/SocialIcon";
-import { useState } from "react";
-import { SpaceWindow } from "./components/SpaceWindow";
-import {
-  profile,
-  experience,
-  projects,
-  skills,
-  writing,
-  contact,
-  education,
-  certifications,
-  interests,
-} from "./data/portfolio";
+import { siGithub, siHashnode, siMedium } from 'simple-icons'
+import { useEffect } from 'react'
+import { StackIcon } from './components/StackIcon'
+import { certifications, contact, education, experience, languages, profile, projects, publication, skills, writing } from './data/portfolio'
 
-export default function App() {
-  const { theme, selectTheme } = useTheme();
-  const christmas = theme === "christmas";
-  const [allNotes, setAllNotes] = useState(false);
-  const [firstName, ...lastName] = profile.name.split(" ");
-  return (
-    <main className={`portfolio ${theme}-edition`}>
-      {christmas && <ChristmasDecor />}
-      <ThemePicker theme={theme} onSelect={selectTheme} />
-      <section className="intro">
-        <SpaceWindow theme={theme} />
-        <div className="intro-copy">
-          <h1 className="intro-name">
-            <strong>{firstName}</strong> {lastName.join(" ")}
-          </h1>
-          <p className="personal-line">{profile.title}</p>
-          <div className="intro-details">
-            <p className="intro-role">
-              Senior Software Engineer · Object Data Inc. · New Jersey
-            </p>
-            <p className="intro-description">
-              Nearly 9 years building cloud-native .NET, Azure, and useful AI.
-              <br />
-              Curious about the systems down here, and everything up there.
-            </p>
-            <nav className="intro-nav" aria-label="Portfolio sections">
-              <a href="#projects">Work ↓</a>
-              <a href="#experience">About ↓</a>
-              <a href="#contact">Hello ↓</a>
-            </nav>
-          </div>
-          <div className="socials">
-            <a href={contact.github} target="_blank" rel="noreferrer">
-              <SocialIcon name="github" /> GitHub ↗
-            </a>
-            <a href={contact.linkedin} target="_blank" rel="noreferrer">
-              <SocialIcon name="linkedin" /> LinkedIn ↗
-            </a>
-            <a href={contact.email}>
-              <SocialIcon name="email" /> Email ↗
-            </a>
-          </div>
-        </div>
-      </section>
-      {theme === "doomsday" && <DoomsdayCast />}
-      <section id="projects">
-        <div className="section-heading">
-          <h2>Things I’ve built</h2>
-          <span>Selected projects</span>
-        </div>
-        {projects.map((project) => (
-          <a
-            className="project"
-            key={project.title}
-            href={project.link}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <div>
-              <h3>
-                {project.title} <span>↗</span>
-              </h3>
-              <p>{project.description}</p>
-              <small>
-                {project.tech.join(" · ")}
-                {project.note ? ` / ${project.note}` : ""}
-              </small>
-            </div>
-          </a>
-        ))}
-      </section>
-      <section id="experience">
-        <div className="section-heading">
-          <h2>Along the way</h2>
-          <span>Experience</span>
-        </div>
-        <ol className="career-timeline">
-          {experience.map((job, i) => (
-            <li
-              className={`timeline-stop ${i === 0 ? "current-stop" : ""}`}
-              key={job.company}
-            >
-              <span className="timeline-node" aria-hidden="true" />
-              <p className="timeline-date">
-                {job.period}
-                {i === 0 && <span className="timeline-current">Now</span>}
-              </p>
-              <h3>
-                {job.link ? (
-                  <a href={job.link} target="_blank" rel="noreferrer">
-                    {job.company} ↗
-                  </a>
-                ) : (
-                  job.company
-                )}
-              </h3>
-              {job.location && (
-                <p className="timeline-location">{job.location}</p>
-              )}
-              <ol className="role-timeline">
-                {[...job.roles].reverse().map((role) => (
-                  <li key={role.title}>
-                    <details open>
-                      <summary>
-                        <span className="role-title">
-                          {role.title}
-                          <small>{role.period}</small>
-                        </span>
-                        <span className="role-expand" aria-hidden="true">
-                          ＋
-                        </span>
-                      </summary>
-                      <ul>
-                        {role.bullets.map((b) => (
-                          <li key={b}>{b}</li>
-                        ))}
-                      </ul>
-                    </details>
-                  </li>
-                ))}
-              </ol>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section>
-        <div className="section-heading">
-          <h2>The everyday toolkit</h2>
-        </div>
-        <div className="skills">
-          {skills.map((group) => (
-            <div key={group.genre}>
-              <h3>{group.genre}</h3>
-              <p>{group.items.join(" · ")}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section id="writing">
-        <div className="section-heading">
-          <h2>Notes & curiosities</h2>
-          <span>Writing</span>
-        </div>
-        {(allNotes ? writing : writing.slice(0, 4)).map((post) => (
-          <a
-            className="post"
-            href={post.link}
-            key={post.link}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span>{post.title} ↗</span>
-            <small>{post.topic}</small>
-          </a>
-        ))}
-        <button
-          className="more-notes"
-          onClick={() => setAllNotes(!allNotes)}
-          aria-expanded={allNotes}
-        >
-          {allNotes ? "Fewer notes −" : `All ${writing.length} notes +`}
-        </button>
-      </section>
-      <section className="footnotes">
-        <div>
-          <h2>Foundations</h2>
-          {education.map((item) => (
-            <p key={item.school}>
-              {item.degree}
-              <br />
-              {item.school}
-              <br />
-              <small>{item.period}</small>
-            </p>
-          ))}
-          <details>
-            <summary>
-              Certifications <span>＋</span>
-            </summary>
-            <ul>
-              {certifications.map((cert) => (
-                <li key={cert.title}>
-                  <a href={cert.link} target="_blank" rel="noreferrer">
-                    {cert.title} ↗
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        </div>
-        <div>
-          <h2>Off the clock</h2>
-          <p>
-            {interests.join(", ")}. A fascination with Earth, the solar system,
-            and the Milky Way. And a little Silicon Valley humor.
-          </p>
-        </div>
-      </section>
-      <section id="contact" className="contact">
-        <h2>Have something in mind?</h2>
-        <p>Always happy to talk about interesting problems.</p>
-        <a href={contact.email}>Say hello ↗</a>
-      </section>
-      <footer>
-        <span>© {new Date().getFullYear()} Pritom Purkayasta</span>
-        <span>Made on Earth.</span>
-      </footer>
-    </main>
-  );
+const Arrow = () => <span aria-hidden="true">↗</span>
+
+const socialIcons = { GitHub: siGithub, Hashnode: siHashnode, Medium: siMedium }
+
+function SocialIcon({ name }: { name: keyof typeof socialIcons | 'LinkedIn' | 'Email' }) {
+  if (name === 'Email') return <svg className="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 6 9 7 9-7" /></svg>
+  if (name === 'LinkedIn') return <svg className="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3v12h-3ZM9 9h3v1.6c.7-1.1 1.8-1.9 3.6-1.9 3 0 4.4 1.9 4.4 5.2V21h-3v-6.5c0-1.9-.6-2.9-2-2.9-1.8 0-3 1.2-3 3.3V21H9Z" /></svg>
+  return <svg className="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={socialIcons[name].path} /></svg>
 }
+
+function App() {
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.1 })
+    document.querySelectorAll('.stack-row, .section-heading, .project, .experience-list > details, .writing-grid > .article, .footer h2').forEach(element => observer.observe(element))
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <>
+      <header className="site-header">
+        <a className="wordmark" href="#top" aria-label="Pritom Purkayasta, home">pritom<span>.</span></a>
+        <nav aria-label="Main navigation">
+          <a href="#stack">Stack</a><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#writing">Writing</a>
+        </nav>
+        <div className="header-social"><a href={contact.github} target="_blank" rel="noreferrer"><SocialIcon name="GitHub" />GitHub <Arrow /></a><a href={contact.linkedin} target="_blank" rel="noreferrer"><SocialIcon name="LinkedIn" />LinkedIn <Arrow /></a><a href={contact.email}><SocialIcon name="Email" />Email <Arrow /></a></div>
+      </header>
+
+      <main id="top">
+        <section className="hero section-wrap" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <h1 id="hero-title">Pritom<br />Purkayasta<span className="hero-dot">.</span></h1>
+            <p className="hero-description">Software engineer building cloud-native systems, useful developer tools, and practical AI applications. Around {profile.years} years of turning complex problems into software that works.</p>
+            <p className="hero-location">Currently based in the United States</p>
+            <a className="hero-button" href="#work">Explore my work <Arrow /></a>
+          </div>
+
+        </section>
+
+
+
+        <section className="work section-wrap" id="work">
+          <div className="section-heading"><div><p className="section-label">A selection of things I’ve built</p><h2>Selected <em>work.</em></h2></div><a className="text-link" href={contact.github} target="_blank" rel="noreferrer">All projects on GitHub <Arrow /></a></div>
+          <div className="project-list">{projects.map((project, i) => <div className="project" key={project.title}>
+            <span className="project-number">0{i + 1}</span><div className="project-main"><h3><a href={project.link} target="_blank" rel="noreferrer">{project.title}</a></h3><p>{project.description}</p><div className="project-links"><a href={project.link} target="_blank" rel="noreferrer">{project.note === 'private repo' ? 'GitHub profile' : project.note === 'NuGet package' ? 'View on NuGet' : 'View source'} <Arrow /></a>{project.liveLink && <a href={project.liveLink} target="_blank" rel="noreferrer">Open app <Arrow /></a>}</div></div><div className="project-meta"><span>{project.tech.join(' / ')}</span>{project.note && <small>{project.note}</small>}{project.nugetPackages && <div className="nuget-badges">{project.nugetPackages.map(packageId => <img key={packageId} src={`https://img.shields.io/nuget/dt/${packageId}?label=${encodeURIComponent(packageId)}&color=bd2737`} alt={`${packageId} total NuGet downloads`} loading="lazy" />)}</div>}</div><span className="project-arrow" aria-hidden="true"><Arrow /></span>
+          </div>)}</div>
+        </section>
+
+        <section className="stack section-wrap" id="stack"><div className="section-heading"><h2>My <em>stack.</em></h2></div><div className="stack-list">{skills.map(group => <div className="stack-row" key={group.genre}><h3>{group.genre}</h3><div>{group.items.map(item => <span key={item}><StackIcon name={item} />{item}</span>)}</div></div>)}</div></section>
+
+        <section className="experience section-wrap" id="experience">
+          <div className="section-heading"><div><p className="section-label">The path so far</p><h2>Built through <em>experience.</em></h2></div><p className="heading-note">From first APIs to distributed systems, modern platforms, and the people behind them.</p></div>
+          <div className="experience-list">{experience.map(company => <details key={company.company}><summary><span>{company.period}</span><strong>{company.company}</strong><span className="experience-role">{company.roles[company.roles.length - 1].title}</span><span className="plus" aria-hidden="true">+</span></summary><div className="roles">{[...company.roles].reverse().map(role => <div key={role.title}><h3>{role.title} <span>{role.period}</span></h3><ul>{role.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul></div>)}</div></details>)}</div>
+          <details className="more-details" open><summary>Education, skills &amp; credentials <span aria-hidden="true">+</span></summary><div className="details-grid"><div><h3>Education</h3>{education.map(item => <p key={item.school}>{item.degree}<br />{item.school}<br />{item.period}</p>)}<h3>Languages</h3><p>{languages.join(' · ')}</p></div><div><h3>What I work with</h3>{skills.map(group => <p key={group.genre}><strong>{group.genre}</strong><br />{group.items.join(' · ')}</p>)}</div><div><h3>Certifications</h3>{certifications.map(item => <p key={item.title}><a href={item.link} target="_blank" rel="noreferrer">{item.title} <Arrow /></a></p>)}<h3>Publication</h3><p><a href={publication.link} target="_blank" rel="noreferrer">{publication.title} <Arrow /></a></p></div></div></details>
+        </section>
+
+        <section className="writing section-wrap" id="writing">
+          <div className="section-heading"><div><p className="section-label">Notes from the journey</p><h2>Thinking <em>out loud.</em></h2></div><p className="heading-note">Writing helps me understand the things I’m curious about. Here are a few of those notes.</p></div>
+          <div className="writing-grid">{writing.slice(0, 4).map(article => <a className="article" key={article.title} href={article.link} target="_blank" rel="noreferrer"><span>{article.topic}</span><h3>{article.title}</h3><p>{article.blurb}</p><span className="article-arrow"><Arrow /></span></a>)}</div>
+          <details className="more-writing"><summary>More writing <span aria-hidden="true">+</span></summary><div className="writing-grid">{writing.slice(4).map(article => <a className="article" key={article.title} href={article.link} target="_blank" rel="noreferrer"><span>{article.topic}</span><h3>{article.title}</h3><p>{article.blurb}</p><span className="article-arrow"><Arrow /></span></a>)}</div></details>
+        </section>
+      </main>
+      <footer id="contact" className="footer"><div className="section-wrap"><p className="section-label">Have something in mind?</p><h2>Let’s make<br /><em>something good.</em></h2><a className="footer-email" href={contact.email}>Get in touch <Arrow /></a><div className="footer-bottom"><span>© {new Date().getFullYear()} Pritom Purkayasta</span><div><a href={contact.github}><SocialIcon name="GitHub" />GitHub <Arrow /></a><a href={contact.linkedin}><SocialIcon name="LinkedIn" />LinkedIn <Arrow /></a><a href={contact.hashnode}><SocialIcon name="Hashnode" />Hashnode <Arrow /></a><a href={contact.medium}><SocialIcon name="Medium" />Medium <Arrow /></a></div><a href="#top">Back to top ↑</a></div></div></footer>
+    </>
+  )
+}
+export default App

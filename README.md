@@ -1,82 +1,73 @@
-# Pritom Purkayasta — Personal Portfolio
+<div align="center">
 
-A single-page portfolio with an illustrated desk overlooking a moving Manhattan skyline. Projects, writing, and an expanded career timeline sit below the introduction.
+# Pritom Purkayasta.
 
-**Live site:** [purkayasta.github.io](https://purkayasta.github.io/)
+**Software engineer. Builder of useful things.**
 
-## Design and interactions
+Cloud-native systems · Developer tools · Practical AI
 
-- Hand-drawn SVG desk scene with two monitors, hot tea, glasses, and a wall-mounted light switch.
-- Layered skyline animation, drifting clouds, river reflections, and a passing ferry.
-- The wall switch changes the page lighting; projected lamp light stays on the desktop. Lights-off mode uses a pure black background.
-- Responsive layout, keyboard-accessible controls, and reduced-motion support.
-- System fonts for content, system monospace for the personal tagline, and Google Fonts’ Cormorant Garamond for the name banner.
+[Visit the portfolio](https://purkayasta.github.io/) · [GitHub](https://github.com/purkayasta) · [Writing](https://pritom.hashnode.dev)
 
-## Themes
+</div>
 
-The site chooses a theme automatically using the visitor’s local date:
+---
 
-| Dates | Theme |
-| --- | --- |
-| November | Thanksgiving |
-| December | Christmas |
-| December 18–19, 2026 | Doomsday, overriding Christmas |
-| All other dates | Default |
+A little corner of the web for the things I build, the teams I’ve worked with, and the ideas I write down along the way. Currently based in the United States.
 
-Christmas resumes on December 20, 2026. The Doomsday override applies only in 2026.
+The design gives the work room to speak: a dark canvas, a coral accent, clear typography, and selected projects up front.
 
-Small color circles allow manual selection of any theme. Theme accents and scene decorations change together. Manual selections last until reload or the next local calendar day; they are not saved in browser storage. The date is checked every minute and when tab visibility changes.
+## Small site. Short dependency list.
 
-Thanksgiving adds autumn colors, falling leaves, and a pumpkin. Christmas adds fairy lights, snow, and a desk tree. The Marvel-inspired Doomsday theme adds green accents, a sky rift, and illustrated characters.
+React handles the page. TypeScript keeps the data honest. Vite builds it. Plain CSS does the styling.
 
-## Stack
+There’s no router, animation library, CSS framework, or backend. Technology and social icons come from Simple Icons and local SVGs. A small service worker supports repeat visits offline; externally hosted fonts and badges still depend on the network.
 
-- React 19 and TypeScript
-- Vite 8 and Tailwind CSS v4
-- CSS and SVG animations; no animation library
-- Hand-written service worker for offline navigation and built-asset caching
-- Static hosting on GitHub Pages; no backend or API keys
+## Make yourself at home
 
-## Local development
-
-Use Node.js 22.12+ and npm. The deployment workflow uses Node.js 22.
+Use **Node.js 22.12+** and npm. CI runs Node.js 22.
 
 ```bash
 npm ci
-npm run dev       # development server at http://127.0.0.1:5173
-npm run build     # TypeScript checks and production output in dist/
-npm run lint      # oxlint
-npm test          # theme-date and career-date regression checks
-npm run preview   # serve the production build locally
-npm audit         # check dependency advisories
+npm run dev
 ```
 
-Development and preview servers bind to loopback by default. The service worker registers only in production builds.
-
-## Editing content and behavior
-
-| File | Purpose |
+| Command | What it does |
 | --- | --- |
-| `src/data/portfolio.ts` | Profile, work history, projects, skills, writing, and contact links |
-| `src/App.tsx` | Portfolio layout and theme selector |
-| `src/components/ThemePicker.tsx` | Compact theme color-circle selector |
-| `src/hooks/useTheme.ts` | Automatic theme dates and manual selection |
-| `src/components/SpaceWindow.tsx` | Desk illustration and light switch |
-| `src/components/MovingManhattan.tsx` | Animated Manhattan view |
-| `src/components/ChristmasDecor.tsx` | Christmas string lights |
-| `src/components/DoomsdayCast.tsx` | Marvel-inspired character illustrations |
-| `src/components/SocialIcon.tsx` | Social link icons |
-| `src/index.css` | Layout, typography, themes, lighting, and animations |
-| `public/sw.js` | Same-origin offline caching |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Typecheck and build into `dist/` |
+| `npm run lint` | Check the code with oxlint |
+| `npm run preview` | Preview the production build |
 
-The lamp sets the root `--light` value. Each theme supplies `--theme-accent` for links, timeline markers, borders, focus indicators, and text selection.
+Before submitting changes, run build and lint. No automated test suite is currently configured. The service worker registers only in production builds.
 
-## Validation
+## Where things live
 
-Run `npm run build`, `npm run lint`, and `npm audit` before publishing. Run `npm test` for theme-boundary, manual-override, and career-date regression checks. For visual changes, check desktop and mobile layouts, light-switch behavior, theme changes, and reduced-motion settings in a browser.
+| Want to change… | Start here |
+| --- | --- |
+| Projects, experience, skills, articles, or contact details | [`src/data/portfolio.ts`](src/data/portfolio.ts) |
+| Introduction, location, social links, or page structure | [`src/App.tsx`](src/App.tsx) |
+| Colors, typography, spacing, or mobile layouts | [`src/index.css`](src/index.css) |
+| Technology icon mappings | [`src/components/StackIcon.tsx`](src/components/StackIcon.tsx) |
+| Local SVG assets | [`public/icons/`](public/icons/) |
+| Offline caching | [`public/sw.js`](public/sw.js) |
+| Page title, description, or favicon reference | [`index.html`](index.html) |
 
-## Deployment
+Navigation uses anchors within one page. When changing service worker caching, bump its cache version so existing visitors receive the update.
 
-Pushing to `main` triggers [the GitHub Pages workflow](.github/workflows/deploy.yml), which installs locked dependencies, builds the site, and deploys `dist/`. The workflow also supports manual dispatch.
+## From commit to live site
 
-The Vite base path is `/`, intended for the root `purkayasta.github.io` site.
+```text
+Push to main → Install → Lint → Typecheck & build → GitHub Pages
+```
+
+[The deployment workflow](.github/workflows/deploy.yml) publishes `dist/` to GitHub Pages. It also supports manual runs. The Vite base path is `/` because this repository hosts the account’s root site.
+
+## Borrow the code. Bring your own story.
+
+The source code is available under the [MIT License](LICENSE). If you use it for your own portfolio, replace the name, biography, work history, and contact links with your own.
+
+Third-party assets retain their licenses and brand usage terms:
+
+- [Simple Icons](https://simpleicons.org/) — technology and social icons.
+- [Devicon](https://github.com/devicons/devicon) — C# and Entity Framework Core icons, MIT licensed.
+- Ubuntu — font loaded through Google Fonts.
