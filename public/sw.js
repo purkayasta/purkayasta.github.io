@@ -1,4 +1,4 @@
-const CACHE = 'pp-v1'
+const CACHE = 'pp-v3'
 const FONTS = ['fonts.googleapis.com', 'fonts.gstatic.com']
 
 self.addEventListener('install', (event) => {

@@ -4,24 +4,10 @@ function monthsBetween(from: string, to: string): number {
   return (end.getFullYear() - start.getFullYear()) * 12 + end.getMonth() - start.getMonth() + 1
 }
 
-export function duration(period: string): string {
-  const [from, to] = period.split('–').map((p) => p.trim())
-  const months = monthsBetween(from, to)
-  const [y, m] = [Math.floor(months / 12), months % 12]
-  return [y && `${y} yr${y > 1 ? 's' : ''}`, m && `${m} mo${m > 1 ? 's' : ''}`]
-    .filter(Boolean)
-    .join(' ')
-}
-
 export const profile = {
-  name: 'Pritom Purkayasta',
-  title: 'Gilfoyle does the infra. Dinesh writes the Java. I ship.',
   careerStart: 'Feb 2018',
   get years() {
-    return Math.floor(monthsBetween(this.careerStart, 'Present') / 12)
-  },
-  get tagline() {
-    return `${this.years} years shipping cloud-native .NET, Blazor and Azure systems — microservices, modernization, and agentic AI. Working from wherever the window seat is.`
+    return Math.round(monthsBetween(this.careerStart, 'Present') / 12)
   },
 }
 
@@ -144,9 +130,44 @@ export type Project = {
   tech: string[]
   link: string
   note?: string
+  nugetPackages?: string[]
+  liveLink?: string
 }
 
 export const projects: Project[] = [
+  {
+    title: 'The UtilityVerse',
+    description:
+      'NuGet suite of dependency-free C# helpers, ASP.NET Core extensions, and a Roslyn source generator for auto-generated shallow/deep copy methods.',
+    tech: ['C#', 'NuGet', 'Roslyn Source Generators'],
+    link: 'https://github.com/purkayasta/TheUtilityVerse',
+    note: 'NuGet packages',
+    nugetPackages: ['UtilityVerse', 'UtilityVerse.Copy', 'UtilityVerse.ASPNET'],
+  },
+  {
+    title: 'Dumpper',
+    description: 'A .NET library for printing objects with colors in the terminal.',
+    tech: ['C#', '.NET', 'NuGet'],
+    link: 'https://www.nuget.org/packages/Dumpper',
+    note: 'NuGet package',
+    nugetPackages: ['Dumpper'],
+  },
+  {
+    title: 'Fixerr',
+    description: 'A currency conversion library for the Fixer.io API.',
+    tech: ['C#', '.NET', 'NuGet'],
+    link: 'https://www.nuget.org/packages/Fixerr',
+    note: 'NuGet package',
+    nugetPackages: ['Fixerr'],
+  },
+  {
+    title: 'KrakenRestClient',
+    description: 'A .NET client library for the Kraken cryptocurrency exchange.',
+    tech: ['C#', '.NET', 'NuGet'],
+    link: 'https://www.nuget.org/packages/KrakenRestClient',
+    note: 'NuGet package',
+    nugetPackages: ['KrakenRestClient'],
+  },
   {
     title: 'Roaster',
     description:
@@ -163,31 +184,26 @@ export const projects: Project[] = [
     note: 'private repo',
   },
   {
-    title: 'The UtilityVerse',
-    description:
-      'NuGet suite of dependency-free C# helpers, ASP.NET Core extensions, and a Roslyn source generator for auto-generated shallow/deep copy methods.',
-    tech: ['C#', 'NuGet', 'Roslyn Source Generators'],
-    link: 'https://github.com/purkayasta/TheUtilityVerse',
-  },
-  {
     title: 'ImgToPdf',
     description:
       'Browser-only image-to-PDF converter using a Web Worker for off-main-thread JPEG compression.',
     tech: ['Solid.js', 'TypeScript', 'Vite'],
     link: 'https://github.com/purkayasta/ImgToPdf',
+    liveLink: 'https://purkayasta.github.io/ImgToPdf/',
   },
   {
     title: 'Json',
     description: 'Installable PWA for formatting, minifying, and diffing JSON documents.',
     tech: ['React', 'Tailwind CSS', 'PWA'],
     link: 'https://github.com/purkayasta/Json',
+    liveLink: 'https://purkayasta.github.io/Json/',
   },
 ]
 
 export const skills: Array<{ genre: string; items: string[] }> = [
   {
     genre: 'Languages & Runtimes',
-    items: ['C#', '.NET (Framework – .NET 10)', 'ASP.NET Core', 'TypeScript'],
+    items: ['C#', '.NET', 'JavaScript'],
   },
   {
     genre: 'Web & UI',
@@ -216,6 +232,7 @@ export const skills: Array<{ genre: string; items: string[] }> = [
     genre: 'Architecture',
     items: [
       'Microservices',
+      'Monolithic Architecture',
       'Event-Driven Architecture',
       'Distributed Systems',
       'Clean Architecture',
@@ -357,8 +374,6 @@ export const writing = [
     link: 'https://pritom.hashnode.dev/configure-fp-ubuntu',
   },
 ]
-
-export const interests = ['Games', 'Movies', 'Cosmos']
 
 export const contact = {
   email: 'mailto:pritom0purkayasta@gmail.com',
