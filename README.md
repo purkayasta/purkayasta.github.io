@@ -16,6 +16,14 @@ A little corner of the web for the things I build, the teams I’ve worked with,
 
 The design: a dark gunmetal canvas, a deep green accent, a chrome-metal name, and a clickable map of the stack I've shipped with.
 
+## What's on the page
+
+- **Stack map**: a clickable map in the hero of the stack I've shipped with, grouped into client, API, messaging and jobs, data, and AI zones.
+- **About and career**: from my first APIs to distributed systems and leading a team.
+- **Projects**: .NET libraries (Roaster, The UtilityVerse, Complementer, KrakenRestClient), with `dotnet add package` copy buttons for the published packages, plus ImgToPdf, MouseKit and SysMon.
+- **Writing**: posts from Hashnode and Medium that open in a reader on the page.
+- **Certificates and contact**: GitHub, LinkedIn, NuGet, Hashnode and Medium.
+
 ## Damn simple
 
 Plain HTML, CSS and a little JavaScript. No framework, no package manager, no build step.
@@ -34,6 +42,8 @@ python3 -m http.server
 | Colors, typography, spacing, or mobile layouts | [`style.css`](style.css) |
 | The stack map, post reader, or copy buttons | [`script.js`](script.js) |
 | Blog posts shown on the site | [`posts.js`](posts.js) |
+
+The posts are a saved snapshot. Hashnode and Medium don't send CORS headers, so the browser can't fetch their feeds. To show a new post, copy its HTML into `posts.js`.
 
 ## From commit to live site
 
