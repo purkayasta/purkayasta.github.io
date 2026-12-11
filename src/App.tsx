@@ -43,10 +43,13 @@ function App() {
           <div className="hero-copy">
             <h1 id="hero-title">Pritom<br />Purkayasta<span className="hero-dot">.</span></h1>
             <p className="hero-description">Software engineer building cloud-native systems, useful developer tools, and practical AI applications. Around {profile.years} years of turning complex problems into software that works.</p>
+            <blockquote className="hero-ai-note"><p>I use Claude Code and Copilot every day, and <mark>I read every line they write.</mark> <strong>AI makes me faster. It doesn’t make me careless.</strong></p></blockquote>
             <p className="hero-location">Currently based in the United States</p>
             <a className="hero-button" href="#work">Explore my work <Arrow /></a>
           </div>
-
+          <figure className="hero-portrait">
+            <img src={`${import.meta.env.BASE_URL}profile-picture.webp`} width="429" height="584" alt="Pritom Purkayasta in profile, arms crossed" fetchPriority="high" />
+          </figure>
         </section>
 
 
