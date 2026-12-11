@@ -14,53 +14,44 @@ Cloud-native systems · Developer tools · Practical AI
 
 A little corner of the web for the things I build, the teams I’ve worked with, and the ideas I write down along the way. Currently based in the United States.
 
-The design gives the work room to speak: a dark canvas, a coral accent, clear typography, and selected projects up front.
+The design: a dark gunmetal canvas, a deep green accent, a chrome-metal name, and a clickable map of the stack I've shipped with.
 
-## Small site. Short dependency list.
+## What's on the page
 
-React handles the page. TypeScript keeps the data honest. Vite builds it. Plain CSS does the styling.
+- **Stack map**: a clickable map in the hero of the stack I've shipped with, grouped into client, API, messaging and jobs, data, and AI zones.
+- **About and career**: from my first APIs to distributed systems and leading a team.
+- **Projects**: .NET libraries (Roaster, The UtilityVerse, Complementer, KrakenRestClient), with `dotnet add package` copy buttons for the published packages, plus ImgToPdf, MouseKit and SysMon.
+- **Writing**: posts from Hashnode and Medium that open in a reader on the page.
+- **Certificates and contact**: GitHub, LinkedIn, NuGet, Hashnode and Medium.
 
-There’s no router, animation library, CSS framework, or backend. Technology and social icons come from Simple Icons and local SVGs. A small service worker supports repeat visits offline; externally hosted fonts and badges still depend on the network.
+## Damn simple
 
-## Make yourself at home
+Plain HTML, CSS and a little JavaScript. No framework, no package manager, no build step.
 
-Use **Node.js 22.12+** and npm. CI runs Node.js 22.
+To run it, open `index.html` in a browser, or:
 
 ```bash
-npm ci
-npm run dev
+python3 -m http.server
 ```
-
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the local development server |
-| `npm run build` | Typecheck and build into `dist/` |
-| `npm run lint` | Check the code with oxlint |
-| `npm run preview` | Preview the production build |
-
-Before submitting changes, run build and lint. No automated test suite is currently configured. The service worker registers only in production builds.
 
 ## Where things live
 
 | Want to change… | Start here |
 | --- | --- |
-| Projects, experience, skills, articles, or contact details | [`src/data/portfolio.ts`](src/data/portfolio.ts) |
-| Introduction, location, social links, or page structure | [`src/App.tsx`](src/App.tsx) |
-| Colors, typography, spacing, or mobile layouts | [`src/index.css`](src/index.css) |
-| Technology icon mappings | [`src/components/StackIcon.tsx`](src/components/StackIcon.tsx) |
-| Local SVG assets | [`public/icons/`](public/icons/) |
-| Offline caching | [`public/sw.js`](public/sw.js) |
-| Page title, description, or favicon reference | [`index.html`](index.html) |
+| Any page content: intro, about, career, projects, certificates, contact | [`index.html`](index.html) |
+| Colors, typography, spacing, or mobile layouts | [`style.css`](style.css) |
+| The stack map, post reader, or copy buttons | [`script.js`](script.js) |
+| Blog posts shown on the site | [`posts.js`](posts.js) |
 
-Navigation uses anchors within one page. When changing service worker caching, bump its cache version so existing visitors receive the update.
+The posts are a saved snapshot. Hashnode and Medium don't send CORS headers, so the browser can't fetch their feeds. To show a new post, copy its HTML into `posts.js`.
 
 ## From commit to live site
 
 ```text
-Push to main → Install → Lint → Typecheck & build → GitHub Pages
+Push to main → copy site files → GitHub Pages
 ```
 
-[The deployment workflow](.github/workflows/deploy.yml) publishes `dist/` to GitHub Pages. It also supports manual runs. The Vite base path is `/` because this repository hosts the account’s root site.
+[The deployment workflow](.github/workflows/deploy.yml) copies the site files into `_site/` and publishes them. Add any new file the page needs to its `cp` line.
 
 ## Borrow the code. Bring your own story.
 
@@ -68,6 +59,5 @@ The source code is available under the [MIT License](LICENSE). If you use it for
 
 Third-party assets retain their licenses and brand usage terms:
 
-- [Simple Icons](https://simpleicons.org/) — technology and social icons.
-- [Devicon](https://github.com/devicons/devicon) — C# and Entity Framework Core icons, MIT licensed.
-- Ubuntu — font loaded through Google Fonts.
+- [Simple Icons](https://simpleicons.org/) — social icons.
+- Bricolage Grotesque, Schibsted Grotesk, JetBrains Mono and Ubuntu — fonts loaded through Google Fonts.

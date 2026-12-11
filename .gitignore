@@ -1,21 +1,6 @@
-# Dependencies
-node_modules/
-
-# Build output
-dist/
-dist-ssr/
-
-# Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-*.log
-
-# Environment
-.env
-.env.local
-.env.*.local
+# OS
+.DS_Store
+Thumbs.db
 
 # Editor
 .vscode/*
@@ -24,10 +9,5 @@ pnpm-debug.log*
 *.swp
 *.swo
 
-# OS
-.DS_Store
-Thumbs.db
-
-# Vite
-.vite/
-*.tsbuildinfo
+# Local deploy test folder
+_site/

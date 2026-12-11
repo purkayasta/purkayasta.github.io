@@ -1,18 +1,21 @@
 # Repository guidance
 
-## Commands
+A single-page personal portfolio in plain HTML, CSS and JavaScript. There is no framework, no package manager and no build step.
 
-- `npm run dev` — start the Vite development server
-- `npm run build` — typecheck (`tsc -b`) and create a production build
-- `npm run lint` — run oxlint
-- `npm run preview` — preview the production build
+## Files
 
-No test suite is currently configured.
+- `index.html` — all page content: hero, about, career, projects, certificates, footer. Edit content here directly.
+- `style.css` — all styling, including the responsive layouts at the bottom.
+- `script.js` — the only interactivity: the hero stack map (its nodes and edges are defined at the top), the post reader dialog, and the `dotnet add package` copy buttons.
+- `posts.js` — a saved snapshot of a few blog posts (full HTML) from the Hashnode and Medium RSS feeds. Neither feed sends CORS headers, so posts can't be fetched in the browser.
+- `favicon.svg`, `profile-picture.webp` — site assets.
 
-## Architecture
+## Running locally
 
-This is a single-page personal portfolio built with React, TypeScript, and Vite. `src/App.tsx` renders the current page, and `src/index.css` contains its styling and responsive layouts. There is no routing.
+Open `index.html` in a browser, or serve the folder with `python3 -m http.server`.
 
-Most portfolio content, including experience, projects, skills, writing, and contact links, lives in `src/data/portfolio.ts`. Update that data when changing the corresponding content. Some introductory copy and layout labels live in `src/App.tsx`.
+## Deploying
 
-`public/sw.js` is a hand-written service worker; there is no build-time PWA plugin.
+`.github/workflows/deploy.yml` copies the site files into `_site/` and publishes them to GitHub Pages on every push to `main`. If you add a new file the page needs, add it to the `cp` line there too.
+
+No test suite or linter is configured.

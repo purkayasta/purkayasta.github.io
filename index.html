@@ -1,15 +1,243 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Pritom Purkayasta is a software engineer building cloud-native systems, developer tools, and practical AI applications." />
-    <meta name="theme-color" content="#202326" />
-    <title>Pritom Purkayasta — Software Engineer</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f0e" />
+<meta name="description" content="Pritom Purkayasta is a senior .NET engineer: APIs, Azure services, legacy rewrites, and RAG search and MCP on Azure OpenAI." />
+<title>Pritom Purkayasta, Senior .NET Engineer</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&family=Ubuntu:wght@700&display=swap" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></symbol>
+  <symbol id="i-nuget" viewBox="0 0 24 24"><path d="M1.998.342a1.997 1.997 0 1 0 0 3.995 1.997 1.997 0 0 0 0-3.995zm9.18 4.34a6.156 6.156 0 0 0-6.153 6.155v6.667c0 3.4 2.756 6.154 6.154 6.154h6.667c3.4 0 6.154-2.755 6.154-6.154v-6.667a6.154 6.154 0 0 0-6.154-6.155zm-1.477 2.8a2.496 2.496 0 1 1 0 4.993 2.496 2.496 0 0 1 0-4.993zm7.968 6.16a3.996 3.996 0 1 1-.002 7.992 3.996 3.996 0 0 1 .002-7.992z" /></symbol>
+  <symbol id="i-hashnode" viewBox="0 0 24 24"><path d="M22.351 8.019l-6.37-6.37a5.63 5.63 0 0 0-7.962 0l-6.37 6.37a5.63 5.63 0 0 0 0 7.962l6.37 6.37a5.63 5.63 0 0 0 7.962 0l6.37-6.37a5.63 5.63 0 0 0 0-7.962zM12 15.953a3.953 3.953 0 1 1 0-7.906 3.953 3.953 0 0 1 0 7.906z" /></symbol>
+  <symbol id="i-medium" viewBox="0 0 24 24"><path d="M4.21 0A4.201 4.201 0 0 0 0 4.21v15.58A4.201 4.201 0 0 0 4.21 24h15.58A4.201 4.201 0 0 0 24 19.79v-1.093c-.137.013-.278.02-.422.02-2.577 0-4.027-2.146-4.09-4.832a7.592 7.592 0 0 1 .022-.708c.093-1.186.475-2.241 1.105-3.022a3.885 3.885 0 0 1 1.395-1.1c.468-.237 1.127-.367 1.664-.367h.023c.101 0 .202.004.303.01V4.211A4.201 4.201 0 0 0 19.79 0Zm.198 5.583h4.165l3.588 8.435 3.59-8.435h3.864v.146l-.019.004c-.705.16-1.063.397-1.063 1.254h-.003l.003 10.274c.06.676.424.885 1.063 1.03l.02.004v.145h-4.923v-.145l.019-.005c.639-.144.994-.353 1.054-1.03V7.267l-4.745 11.15h-.261L6.15 7.569v9.445c0 .857.358 1.094 1.063 1.253l.02.004v.147H4.405v-.147l.019-.004c.705-.16 1.065-.397 1.065-1.253V6.987c0-.857-.358-1.094-1.064-1.254l-.018-.004zm19.25 3.668c-1.086.023-1.733 1.323-1.813 3.124H24V9.298a1.378 1.378 0 0 0-.342-.047Zm-1.862 3.632c-.1 1.756.86 3.239 2.204 3.634v-3.634z" /></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" /></symbol>
+  <symbol id="i-stack-overflow" viewBox="0 0 24 24"><path d="M15.725 0l-1.72 1.277 6.39 8.588 1.716-1.277L15.725 0zm-3.94 3.418l-1.369 1.644 8.225 6.85 1.369-1.644-8.225-6.85zm-3.15 4.465l-.905 1.94 9.702 4.517.904-1.94-9.701-4.517zm-1.85 4.86l-.44 2.093 10.473 2.201.44-2.092-10.473-2.203zM1.89 15.47V24h19.19v-8.53h-2.133v6.397H4.021v-6.396H1.89zm4.265 2.133v2.13h10.66v-2.13H6.154Z" /></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3v12h-3ZM9 9h3v1.6c.7-1.1 1.8-1.9 3.6-1.9 3 0 4.4 1.9 4.4 5.2V21h-3v-6.5c0-1.9-.6-2.9-2-2.9-1.8 0-3 1.2-3 3.3V21H9Z" /></symbol>
+</svg>
+
+<div class="wrap" id="top">
+  <header class="top">
+    <a class="wordmark" href="#top" aria-label="Pritom Purkayasta, home">pritom<span>.</span></a>
+    <nav aria-label="Main navigation"><a href="#about">About</a><a href="#career">Career</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav>
+    <div class="socials">
+      <a href="https://github.com/purkayasta" target="_blank" rel="noreferrer" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github" /></svg></a>
+      <a href="https://www.linkedin.com/in/purkayasta" target="_blank" rel="noreferrer" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin" /></svg></a>
+      <a href="https://www.nuget.org/profiles/pritom" target="_blank" rel="noreferrer" aria-label="NuGet"><svg aria-hidden="true"><use href="#i-nuget" /></svg></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Pritom<br />Purkayasta</h1>
+        <p class="lede">Senior .NET engineer at Object Data Inc. Ten years of APIs, Azure services and legacy rewrites, and lately RAG search and MCP on Azure OpenAI.</p>
+        <span class="pill">Open to on-site, hybrid or remote roles</span>
+        <div class="btns"><a class="btn primary" href="mailto:pritom0purkayasta@gmail.com">Email me</a><a class="btn" href="https://github.com/purkayasta" target="_blank" rel="noreferrer">GitHub</a></div>
+      </div>
+      <figure class="map" aria-label="Map of the technologies Pritom has shipped with. Select a part to see where it was used.">
+        <svg viewBox="0 0 640 460" role="group">
+          <text class="zone" x="12" y="20">client</text>
+          <text class="zone" x="12" y="122">api</text>
+          <text class="zone" x="12" y="232">messaging + jobs</text>
+          <text class="zone" x="12" y="318">data</text>
+          <text class="zone" x="12" y="403">ai</text>
+          <g id="edges"></g><g id="nodes"></g>
+        </svg>
+        <div class="readout" id="readout" aria-live="polite"><strong>Select any part of the map.</strong><br /><span>It shows the projects where I used it.</span></div>
+      </figure>
+    </div>
+
+    <section id="about">
+      <div class="about">
+        <img class="photo" src="profile-picture.webp" alt="Pritom Purkayasta in profile, arms crossed" width="429" height="584" />
+        <div class="about-text">
+          <h2>About</h2>
+          <p class="about-lead">I build the parts that have to work. APIs, queues, background jobs, and the migration nobody else wants to touch.</p>
+          <p>Give me the legacy app. I've taken .NET Framework 2.0 to .NET 8, cut infrastructure costs 30% moving to .NET 5, and led a team of six while still writing the code.</p>
+          <blockquote class="ai-note"><p>I use Claude Code and Copilot every day, and <mark>I read every line they write.</mark> <strong>AI makes me faster. It doesn't make me careless.</strong></p></blockquote>
+        </div>
+        <dl class="facts">
+          <div><dt>Now</dt><dd>Senior Software Engineer, Object Data Inc</dd></div>
+          <div><dt>Based in</dt><dd>United States</dd></div>
+          <div><dt>Experience</dt><dd>About 10 years</dd></div>
+          <div><dt>Worked on</dt><dd>Billing, healthcare, HR, retirement, government</dd></div>
+          <div><dt>Education</dt><dd>BSc in Computer Science, <a href="https://www.aiub.edu" target="_blank" rel="noreferrer">AIUB</a></dd></div>
+          <div><dt>Languages</dt><dd>English, Bengali, Hindi</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="career">
+      <div class="sec-head"><h2>Career</h2><p>From first APIs to distributed systems, modern platforms, and the people behind them.</p></div>
+      <div class="cl">
+        <details class="cl-row" open>
+          <summary><span class="cl-dot now" aria-hidden="true"></span><span class="cl-when">2026 to now</span><strong class="cl-co">Object Data Inc</strong><span class="cl-role">Senior Software Engineer</span><span class="cl-plus" aria-hidden="true"></span></summary>
+          <div class="cl-body">
+            <div class="cl-r"><p class="cl-period">Oct 2026 – Present</p><ul>
+              <li>Work on backend APIs for a web-based childcare management platform used by childcare centers and after-school programs.</li>
+              <li>Work on scheduled notifications and event reminders with Hangfire.</li>
+            </ul></div>
+          </div>
+        </details>
+
+        <details class="cl-row" open>
+          <summary><span class="cl-dot" aria-hidden="true"></span><span class="cl-when">2022 to 2026</span><strong class="cl-co">Cefalo Bangladesh</strong><span class="cl-role">Staff Software Engineer</span><span class="cl-plus" aria-hidden="true"></span></summary>
+          <div class="cl-body">
+            <div class="cl-r"><h4>Staff Software Engineer <span>Jan 2026 – Oct 2026</span></h4><ul>
+              <li>Added an MCP server to the HR portal so people could just ask for their reports instead of filing a request and waiting.</li>
+              <li>Built RAG over per-employee data, scoped per person, so answers stayed grounded and nobody saw what they should not.</li>
+              <li>Helped build Convene Customer Portal in Blazor on top of PostgreSQL — C#-first, clean layering, no JavaScript framework to babysit.</li>
+              <li>Made GitHub Copilot and Claude Code how the team actually worked — agentic engineering as daily practice, not a demo. Also mentored juniors and led reviews.</li>
+            </ul></div>
+            <div class="cl-r"><h4>Senior Software Engineer <span>Jul 2023 – Dec 2025</span></h4><ul>
+              <li>Took on the NTB migrations: a Visual Basic / .NET Framework 2.0 codebase brought up to .NET 8, Adobe InDesign COM interop and all, running on current Windows Server.</li>
+              <li>Migrated the internal HR portal to the current .NET version without the team losing a day to it — uptime stayed above 99%.</li>
+              <li>Kept an eye on API Management and Application Insights, which is mostly the unglamorous work of noticing things before users do.</li>
+              <li>Reviewed a lot of pull requests and wrote down the conventions we kept re-explaining.</li>
+            </ul></div>
+            <div class="cl-r"><h4>Software Engineer <span>Feb 2022 – Jul 2023</span></h4><ul>
+              <li>Worked on a crypto client — built the exchange API and the serverless pieces behind it on Azure Functions, Service Bus and Redis. It ran about 25% faster than what it replaced.</li>
+              <li>Designed the time-series side of it on Cosmos DB, which meant learning the hard way how much partition keys matter.</li>
+              <li>Spent a good chunk of that year on slow queries and caching, and the load dropped noticeably.</li>
+              <li>Sat with product managers to turn vague asks into specs, and kept the docs and release notes actually current.</li>
+            </ul></div>
+            <a class="cl-site" href="https://www.cefalo.com" target="_blank" rel="noreferrer">cefalo.com</a>
+          </div>
+        </details>
+
+        <details class="cl-row">
+          <summary><span class="cl-dot" aria-hidden="true"></span><span class="cl-when">2019 to 2022</span><strong class="cl-co">Insightin Technology</strong><span class="cl-role">Software Engineer</span><span class="cl-plus" aria-hidden="true"></span></summary>
+          <div class="cl-body">
+            <div class="cl-r"><p class="cl-period">Aug 2019 – Jan 2022</p><ul>
+              <li>Looked after the background services that moved data around — the kind of thing nobody notices until it stops.</li>
+              <li>Led a two-person, six-month migration off .NET Framework 4.5 to .NET 5, risk analysis first. Server usage and infrastructure costs came down 30%.</li>
+              <li>Planned and coordinated work on a service-oriented monolith with the rest of the team.</li>
+              <li>Cleaned up code smells as I went, and ran internal sessions when something was worth sharing.</li>
+            </ul></div>
+            <a class="cl-site" href="https://www.linkedin.com/company/insightin-technology" target="_blank" rel="noreferrer">Insightin on LinkedIn</a>
+          </div>
+        </details>
+
+        <details class="cl-row">
+          <summary><span class="cl-dot" aria-hidden="true"></span><span class="cl-when">2018 to 2019</span><strong class="cl-co">BDECOM IT</strong><span class="cl-role">Software Engineer</span><span class="cl-plus" aria-hidden="true"></span></summary>
+          <div class="cl-body">
+            <div class="cl-r"><p class="cl-period">Feb 2018 – Jul 2019</p><ul>
+              <li>Added features to an ERP system and kept the older programs running as requirements shifted under them.</li>
+              <li>Worked on data-collection and budget modules for Bangladesh Bureau of Statistics systems.</li>
+              <li>Wrote the reports, manuals and handover docs, and spent a week training BBS officials on how to use what we built.</li>
+            </ul></div>
+          </div>
+        </details>
+
+        <details class="cl-row">
+          <summary><span class="cl-dot" aria-hidden="true"></span><span class="cl-when">2017 to 2018</span><strong class="cl-co">Data Path</strong><span class="cl-role">Junior Software Engineer</span><span class="cl-plus" aria-hidden="true"></span></summary>
+          <div class="cl-body">
+            <div class="cl-r"><p class="cl-period">Jan 2017 – Jan 2018</p><ul>
+              <li>Contributed to internal retirement management systems, focusing on the Retirement Management Admin View.</li>
+              <li>Helped build AngularJS data entry pages for system users and connected them to ASP.NET Web API endpoints.</li>
+            </ul></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head"><h2>Projects</h2><p>Things I build on my own time. The libraries are on NuGet.</p></div>
+      <div class="projects">
+        <article class="card feature">
+          <h3><a href="https://github.com/purkayasta/Roaster" target="_blank" rel="noreferrer">Roaster</a></h3>
+          <p>An AI code reviewer. Three agents (security, bugs, quality) run on a local model and leave line-by-line comments in a Monaco editor. Reviews run on a RabbitMQ worker with retries, and you can reply to any comment to ask a follow-up.</p>
+          <p class="stack">.NET 11, Blazor, Microsoft.Extensions.AI, Ollama, RabbitMQ, PostgreSQL</p>
+          <p class="links"><a href="https://github.com/purkayasta/Roaster" target="_blank" rel="noreferrer">Source on GitHub</a></p>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/purkayasta/TheUtilityVerse" target="_blank" rel="noreferrer">The UtilityVerse</a></h3>
+          <p>C# libraries, including Roslyn source generators for deep copies and typed enum conversions.</p>
+          <div class="cmd"><span><small>dotnet add package </small><a href="https://www.nuget.org/packages/UtilityVerse.Copy" target="_blank" rel="noreferrer">UtilityVerse.Copy</a></span><button type="button">Copy</button></div>
+          <div class="cmd"><span><small>dotnet add package </small><a href="https://www.nuget.org/packages/UtilityVerse.Enum" target="_blank" rel="noreferrer">UtilityVerse.Enum</a></span><button type="button">Copy</button></div>
+          <p class="links"><a href="https://github.com/purkayasta/TheUtilityVerse" target="_blank" rel="noreferrer">Source on GitHub</a><a href="https://www.nuget.org/profiles/pritom" target="_blank" rel="noreferrer">All packages on NuGet</a></p>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/purkayasta/Complementer" target="_blank" rel="noreferrer">Complementer</a></h3>
+          <p>A VS Code extension that shows Claude Code context usage, plan limits and searchable session history.</p>
+          <p class="stack">TypeScript, VS Code Extension API</p>
+          <p class="links"><a href="https://github.com/purkayasta/Complementer" target="_blank" rel="noreferrer">Source on GitHub</a></p>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/purkayasta/KrakenRestClient" target="_blank" rel="noreferrer">KrakenRestClient</a></h3>
+          <p>A lean C# client for the Kraken crypto exchange API, with 1,300+ downloads on NuGet. Register it with Microsoft DI in one line, or hand it your own HttpClientFactory.</p>
+          <div class="cmd"><span><small>dotnet add package </small><a href="https://www.nuget.org/packages/KrakenRestClient" target="_blank" rel="noreferrer">KrakenRestClient</a></span><button type="button">Copy</button></div>
+          <p class="stack">C#, .NET, NuGet</p>
+          <p class="links"><a href="https://github.com/purkayasta/KrakenRestClient" target="_blank" rel="noreferrer">Source on GitHub</a></p>
+        </article>
+        <article class="card">
+          <h3><a href="https://purkayasta.github.io/ImgToPdf/" target="_blank" rel="noreferrer">ImgToPdf</a></h3>
+          <p>Turns images into a PDF entirely in the browser. JPEG compression runs in a Web Worker so the page never freezes, and nothing gets uploaded.</p>
+          <p class="stack">Solid.js, TypeScript, Vite</p>
+          <p class="links"><a href="https://purkayasta.github.io/ImgToPdf/" target="_blank" rel="noreferrer">Open the app</a><a href="https://github.com/purkayasta/ImgToPdf" target="_blank" rel="noreferrer">Source on GitHub</a></p>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/purkayasta/MouseKit" target="_blank" rel="noreferrer">MouseKit</a></h3>
+          <p>A native macOS menu bar app that gives third-party mouse side buttons real jobs. Some mice fake keystrokes instead of sending clicks, so MouseKit remaps them on that one mouse with hidutil and an event tap, and puts every setting back on uninstall.</p>
+          <p class="stack">Swift, SwiftUI, macOS</p>
+          <p class="links"><a href="https://github.com/purkayasta/MouseKit" target="_blank" rel="noreferrer">Source on GitHub</a></p>
+        </article>
+        <article class="card">
+          <h3><a href="https://github.com/purkayasta/mac-sysmonitor" target="_blank" rel="noreferrer">SysMon</a></h3>
+          <p>A native menu bar monitor for CPU, GPU, memory, swap, network and disk activity on Apple Silicon. Pick the metrics you want, as text, mini graphs or both, and click one to jump to Activity Monitor.</p>
+          <p class="stack">Swift, AppKit, Apple Silicon</p>
+          <p class="links"><a href="https://github.com/purkayasta/mac-sysmonitor" target="_blank" rel="noreferrer">Source on GitHub</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="writing">
+      <div class="sec-head"><h2>Writing</h2><p>I write about .NET, distributed systems and AI engineering. Posts open right here, with a link to the original.</p></div>
+      <div class="posts" id="posts"></div>
+      <p class="more-links"><a href="https://pritom.hashnode.dev" target="_blank" rel="noreferrer">All posts on Hashnode</a><a href="https://pritompurkayasta.medium.com" target="_blank" rel="noreferrer">All posts on Medium</a></p>
+    </section>
+
+    <section class="creds">
+      <div class="sec-head"><h2>Certificates</h2><p>Plus fourth place at the GP Smart City Hackathon 2016, with an app that verifies disaster reports before they reach responders.</p></div>
+      <ul>
+        <li><strong><a href="https://www.linkedin.com/in/purkayasta/details/certifications/" target="_blank" rel="noreferrer">Intermediate Secure Coding in .NET with C#</a></strong><span>SecureFlag, Oct 2025</span></li>
+        <li><strong><a href="https://www.linkedin.com/in/purkayasta/details/certifications/" target="_blank" rel="noreferrer">OWASP Top 10:2021 in .NET with C#</a></strong><span>Dec 2024</span></li>
+        <li><strong><a href="https://learn.microsoft.com/credentials/certifications/azure-fundamentals/" target="_blank" rel="noreferrer">Microsoft Certified: Azure Fundamentals (AZ-900)</a></strong><span>Apr 2023</span></li>
+        <li><strong><a href="https://www.coursera.org/learn/develop-windows-apps-gcp" target="_blank" rel="noreferrer">Develop and Deploy Windows Applications</a></strong><span>Google Cloud, Jul 2020</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <h2>Hiring for .NET or Azure work?</h2>
+    <p class="foot-note">Email is the fastest way to reach me. I usually reply within a day.</p>
+    <a class="btn primary" href="mailto:pritom0purkayasta@gmail.com">pritom0purkayasta@gmail.com</a>
+    <div class="socials big">
+      <a href="https://github.com/purkayasta" target="_blank" rel="noreferrer"><svg aria-hidden="true"><use href="#i-github" /></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/purkayasta" target="_blank" rel="noreferrer"><svg aria-hidden="true"><use href="#i-linkedin" /></svg>LinkedIn</a>
+      <a href="https://www.nuget.org/profiles/pritom" target="_blank" rel="noreferrer"><svg aria-hidden="true"><use href="#i-nuget" /></svg>NuGet</a>
+      <a href="https://pritom.hashnode.dev" target="_blank" rel="noreferrer"><svg aria-hidden="true"><use href="#i-hashnode" /></svg>Hashnode</a>
+      <a href="https://pritompurkayasta.medium.com" target="_blank" rel="noreferrer"><svg aria-hidden="true"><use href="#i-medium" /></svg>Medium</a>
+      <a href="https://x.com/thepurkayasta" target="_blank" rel="noreferrer"><svg aria-hidden="true"><use href="#i-x" /></svg>X</a>
+      <a href="https://stackoverflow.com/users/5031633/pritom" target="_blank" rel="noreferrer"><svg aria-hidden="true"><use href="#i-stack-overflow" /></svg>Stack Overflow</a>
+    </div>
+  </footer>
+</div>
+
+<dialog class="reader" id="reader" aria-labelledby="reader-title">
+  <div class="reader-bar"><span id="reader-src"></span><div><a class="btn" id="reader-link" target="_blank" rel="noreferrer">Open original</a><button type="button" class="btn" id="reader-close">Close</button></div></div>
+  <article class="reader-body"><h1 id="reader-title"></h1><div id="reader-content"></div></article>
+</dialog>
+
+<script src="posts.js"></script>
+<script src="script.js"></script>
+</body>
 </html>
