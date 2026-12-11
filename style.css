@@ -24,7 +24,7 @@ body::before {
 }
 ::selection { background: var(--green); color: var(--paper); }
 a { color: inherit; }
-a:focus-visible, button:focus-visible, summary:focus-visible, .node:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 .wrap { width: min(1180px, 100% - 48px); margin: 0 auto; }
 
 /* ---- Header ---- */
@@ -58,23 +58,70 @@ header.top nav a:hover { color: var(--green); }
 .btn.primary { background: var(--green); border-color: var(--green); color: #08110c; }
 .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
-/* stack map */
+/* stack tree */
 .map {
   margin: 0; padding: 18px; border: 1px solid var(--rule); border-radius: 16px; background-color: rgba(18, 24, 22, .7); backdrop-filter: blur(2px);
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px;
 }
 .map svg { width: 100%; height: auto; display: block; }
-.zone { font: 500 11px var(--mono); fill: var(--muted); }
-.edge { stroke: var(--line); stroke-width: 1.6; fill: none; transition: stroke .2s; }
-.edge.on { stroke: var(--green); stroke-width: 2.4; filter: drop-shadow(0 0 4px #74c39888); }
-.node { cursor: pointer; transition: opacity .2s; }
-.node rect { fill: var(--surface); stroke: #5b6a64; stroke-width: 1.4; transition: fill .2s, stroke .2s; }
-.node text { font: 500 13px var(--mono); fill: var(--ink); text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
-.node.on rect { fill: var(--deep); stroke: var(--green); stroke-width: 2.2; }
-.node.dim { opacity: .35; }
 .readout { margin-top: 12px; padding: 14px 16px; min-height: 76px; border-radius: 10px; background: var(--black); border: 1px solid var(--rule); color: #e6ecf5; font-size: 15px; }
 .readout strong { color: var(--green); font-weight: 600; }
 .readout span { color: #a9b6cc; }
+
+/* The stack as a tree: branches up, roots down, and me meditating in the trunk. */
+.tree .zone { font: 500 11px var(--mono); fill: var(--muted); letter-spacing: .04em; }
+.branch { fill: none; stroke: #2c3833; stroke-linecap: round; transition: stroke .35s, opacity .35s; }
+.branch.root { stroke: #2a332f; }
+.branch.on { stroke: var(--green); filter: drop-shadow(0 0 5px #74c398aa); }
+.branch.link { stroke: #4f8a6a; }
+.spark { fill: none; stroke: #d9ffe9; stroke-linecap: round; stroke-dasharray: 2 22; opacity: 0; transition: opacity .3s; }
+.spark.on { opacity: .9; animation: flow 1.1s linear infinite; }
+.spark.in { animation-direction: reverse; }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+
+.hollow { fill: url(#hollowGlow); stroke: #2c3833; stroke-width: 9; transition: stroke .35s; }
+.tree.active .hollow { stroke: #3f6b54; }
+.aura { fill: url(#aura); transform-origin: 340px 345px; animation: breathe 6s ease-in-out infinite; }
+.tree.active .aura { animation-duration: 2.4s; }
+@keyframes breathe { 0%, 100% { transform: scale(.88); opacity: .55; } 50% { transform: scale(1.06); opacity: 1; } }
+.monk { cursor: pointer; }
+.monk .body { fill: #07100b; stroke: #74c39888; stroke-width: 1.2; transition: stroke .3s; }
+.monk.on .body, .monk:hover .body { stroke: var(--green); }
+
+.leaf { cursor: pointer; transition: opacity .35s; }
+.leaf rect { fill: var(--surface); stroke: #4b5a54; stroke-width: 1.3; transition: fill .3s, stroke .3s; }
+.leaf text { font: 500 12px var(--mono); fill: var(--ink); text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.leaf circle { fill: #4b5a54; transition: fill .3s; }
+.leaf.on rect { fill: var(--deep); stroke: var(--green); stroke-width: 2; }
+.leaf.on circle, .leaf.link circle { fill: var(--green); }
+.leaf.link rect { stroke: #4f8a6a; }
+.leaf.dim text, .leaf.dim circle { opacity: .3; }
+.leaf.dim rect { stroke-opacity: .3; }
+.leaf:focus-visible, .monk:focus-visible { outline: none; }
+.leaf:focus-visible rect { stroke: var(--green); stroke-width: 2.4; }
+
+.tree .readout { min-height: 104px; }
+.cape { fill: #123524; stroke: #2f6b4a; stroke-width: 1; }
+.bobble { transform-origin: 340px 312px; animation: bobble 3.2s ease-in-out infinite; }
+@keyframes bobble { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.monk:hover .bobble { animation-duration: .7s; }
+.face-ring { fill: #07100b; stroke: var(--green); stroke-width: 1.6; filter: drop-shadow(0 0 4px #74c39899); }
+.mote { fill: #9fe3bd; opacity: 0; animation: rise 9s linear infinite; }
+@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .7; } 100% { transform: translateY(-190px); opacity: 0; } }
+
+/* growing in on load */
+.branch.grow { stroke-dasharray: 1; stroke-dashoffset: 1; animation: grow 1.1s cubic-bezier(.3,.6,.3,1) forwards; }
+@keyframes grow { to { stroke-dashoffset: 0; } }
+.bud { opacity: 0; transform: scale(.4); animation: bloom .6s cubic-bezier(.3,1.5,.5,1) forwards; }
+@keyframes bloom { to { opacity: 1; transform: scale(1); } }
+.monk, .hollow { animation: fadein 1.2s ease-out both; }
+@keyframes fadein { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aura, .mote, .spark.on, .monk, .hollow, .bobble { animation: none; }
+  .branch.grow { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+  .bud { animation: none; opacity: 1; transform: none; }
+}
 
 /* ---- Sections ---- */
 section { padding: 64px 0; border-top: 1px solid var(--rule); scroll-margin-top: 10px; }

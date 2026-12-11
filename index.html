@@ -42,16 +42,44 @@
         <span class="pill">Open to on-site, hybrid or remote roles</span>
         <div class="btns"><a class="btn primary" href="mailto:pritom0purkayasta@gmail.com">Email me</a><a class="btn" href="https://github.com/purkayasta" target="_blank" rel="noreferrer">GitHub</a></div>
       </div>
-      <figure class="map" aria-label="Map of the technologies Pritom has shipped with. Select a part to see where it was used.">
-        <svg viewBox="0 0 640 460" role="group">
-          <text class="zone" x="12" y="20">client</text>
-          <text class="zone" x="12" y="122">api</text>
-          <text class="zone" x="12" y="232">messaging + jobs</text>
-          <text class="zone" x="12" y="318">data</text>
-          <text class="zone" x="12" y="403">ai</text>
-          <g id="edges"></g><g id="nodes"></g>
+      <figure class="map tree" id="tree" aria-label="A tree of the technologies Pritom has shipped with. Branches above hold client, API and AI work; roots below hold messaging and data. Select a part to see where it was used.">
+        <svg viewBox="0 0 680 660" role="group">
+          <defs>
+            <radialGradient id="hollowGlow" cx="50%" cy="58%" r="60%">
+              <stop offset="0" stop-color="#1f4a35" />
+              <stop offset=".7" stop-color="#0d1914" />
+              <stop offset="1" stop-color="#070a09" />
+            </radialGradient>
+            <radialGradient id="aura">
+              <stop offset="0" stop-color="#74c398" stop-opacity=".55" />
+              <stop offset=".5" stop-color="#74c398" stop-opacity=".15" />
+              <stop offset="1" stop-color="#74c398" stop-opacity="0" />
+            </radialGradient>
+            <clipPath id="faceClip"><circle cx="340" cy="276" r="37" /></clipPath>
+          </defs>
+          <text class="zone" x="10" y="18">↑ branches · client, api, ai</text>
+          <text class="zone" x="10" y="652">↓ roots · messaging, data</text>
+          <g id="branches"></g>
+          <g id="sparks"></g>
+          <!-- the hollow in the trunk, and the one sitting in it -->
+          <path class="hollow" d="M340 240 C 268 280, 262 410, 340 455 C 418 410, 412 280, 340 240 Z" />
+          <circle class="aura" cx="340" cy="345" r="78" />
+          <g id="motes"></g>
+          <g class="monk" id="monk" tabindex="0" role="button" aria-label="Pritom: every path runs through here">
+            <g transform="translate(340 352) scale(.72) translate(-340 -330)">
+              <path class="cape" d="M331 314 Q298 336 290 382 L390 382 Q382 336 349 314 Z" />
+              <path class="body" d="M334 311 Q340 314 346 311 Q358 314 361 324 Q367 340 371 356 Q364 365 350 366 L349 360 Q359 357 359 350 Q357 340 354 332 L352 354 Q340 358 328 354 L326 332 Q323 340 321 350 Q321 357 331 360 L330 366 Q316 365 309 356 Q313 340 319 324 Q322 314 334 311 Z" />
+              <path class="body" d="M294 380 Q304 360 340 363 Q376 360 386 380 Q374 391 340 388 Q306 391 294 380 Z" />
+              <ellipse class="body" cx="340" cy="366" rx="12" ry="4.5" />
+              <g class="bobble">
+                <circle class="face-ring" cx="340" cy="276" r="38.5" />
+                <image href="head.webp" x="303" y="239" width="74" height="74" clip-path="url(#faceClip)" />
+              </g>
+            </g>
+          </g>
+          <g id="leaves"></g>
         </svg>
-        <div class="readout" id="readout" aria-live="polite"><strong>Select any part of the map.</strong><br /><span>It shows the projects where I used it.</span></div>
+        <div class="readout" id="readout" aria-live="polite"><strong>Select any branch or root.</strong><br /><span>Its path runs through the trunk to everything it worked with.</span></div>
       </figure>
     </div>
 
